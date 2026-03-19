@@ -1,5 +1,6 @@
 import { useRef, useState, useEffect } from "react";
 import { ChatInput, ChatResponse } from "./chatComp";
+const url =  import.meta.env.VITE_BASEURL
 
 export default function ChatsSection() {
   const inputMessageref = useRef();
@@ -33,7 +34,7 @@ export default function ChatsSection() {
     setIsTyping(true);
 
     try {
-      const response = await fetch("http://127.0.0.1:8000/agent/", {
+      const response = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
